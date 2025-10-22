@@ -9,8 +9,8 @@ from .forms import ServantForm
 #create a list of servants:
 def servant_list(request):
     #store all the servants in a variable:
-    servants = Servant.objects.all
-    return render(request,"logbook/servant_list.html",{"servant":servants})
+    servants = Servant.objects.all()
+    return render(request,"logbook/servant_list.html",{"servants":servants})
 
 # This view handles both displaying and processing the "Summon Servant" form
 def servant_create(request):
@@ -35,7 +35,7 @@ def servant_create(request):
 #This view handles existing servants:
 def servant_update(request,pk):
     #find servant by its pk or show 404 not found"
-    servant = get_object_or_404(Servant,pk)
+    servant = get_object_or_404(Servant,pk=pk)
     #if the user submited the form:
     if request.method == "POST":
         #bind the form to the posted data and the existing instance(so we update not create):
@@ -43,7 +43,7 @@ def servant_update(request,pk):
         #validate the user input(types,required fields,unique name):
         form.is_valid()
         #save changes to the same row in the database:
-        form.save
+        form.save()
         #go back to the list after a successful update:
         return redirect("servant-list")
     else:

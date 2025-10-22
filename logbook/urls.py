@@ -9,6 +9,6 @@ urlpatterns = [
         # Page to summon (create) a new servant
     path("new/",views.servant_create,name="servant-create"),
     # Update page (Update) — <pk> is the id in the database:
-    path("<int:pk/edit/",views.servant_update,name="servant-update"),
+    path("<int:pk>/edit/",views.servant_update,name="servant-update"),
 
     ]

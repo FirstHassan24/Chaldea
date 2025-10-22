@@ -5,8 +5,9 @@
 </head>
 <body>
     <h1>Servant List</h1>
+<h2>Total servants: {{ servants|length }}</h2>
 <!--Link to create a brand new servant:-->
-<p><a href="{% url 'servant-create' %}"> </a> Summon New Servant </p>
+<p><a href="{% url 'servant-create' %}">Summon New Servant</a> </p>
     <ul>
         <!--loop over the servants db and grab each of their fields-->
         {% for servant in servants %}
