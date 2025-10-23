@@ -11,9 +11,11 @@
     <ul>
         <!--loop over the servants db and grab each of their fields-->
         {% for servant in servants %}
-            <li>{{ servant.name }} — {{ servant.class_name }} (⭐{{ servant.rarity }})
+            <li>{{ servant.name }} — {{ servant.class_name }},{{servant.np_name|default:"(no np saved)"}} - (⭐{{ servant.rarity }})
             <!-- Edit link goes to /<id>/edit/ -->
             <a href="{% url 'servant-update' servant.pk %}">edit</a>
+              <!-- Go to the confirm page (GET) -->
+            <a href="{% url 'servant-delete' servant.pk %}">delete</a>
 </li>
         {% empty %}
             <li>No servants summoned yet.</li>

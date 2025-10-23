@@ -10,5 +10,7 @@ urlpatterns = [
     path("new/",views.servant_create,name="servant-create"),
     # Update page (Update) — <pk> is the id in the database:
     path("<int:pk>/edit/",views.servant_update,name="servant-update"),
+    #confirms and deletes the servant:
+    path("<int:pk>/delete/",views.servant_delete,name="servant-delete")
 
     ]

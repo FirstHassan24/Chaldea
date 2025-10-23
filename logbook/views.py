@@ -51,4 +51,16 @@ def servant_update(request,pk):
         form = ServantForm(instance=servant)
         #Render the same form template; pass a flag so we can change button text to “Update”:
         return render(request,"logbook/servant_form.html",{"form":form, "is_edit":True})
+    
+# Shows a confirm screen on GET; deletes on POST:
+def servant_delete(request,pk):
+    #fetch the exact servant or 404 if not found:
+    servant = get_object_or_404(Servant,pk=pk)
+    if request.method =="POST":
+        #if the user confirmed delete the servant:
+        servant.delete()
+        #go back to the list after deletion:
+        return redirect("servant-list")
+    #For GET, show the confirmation page
+    return render("logbook/servant_confirm_delete.html",{"servant":servant})
             

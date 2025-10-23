@@ -1,0 +1,18 @@
+<!-- logbook/templates/logbook/servant_confirm_delete.html -->
+<!DOCTYPE html>
+<html>
+<head><title>Unsummon {{ servant.name }}</title></head>
+<body>
+  <h1>Unsummon Servant</h1>
+  <p>Are you sure you want to unsummon <strong>{{ servant.name }}</strong>?</p>
+
+  <!-- POST-only destructive action -->
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, unsummon</button>
+  </form>
+
+  <!-- Safe cancel back to list -->
+  <p><a href="{% url 'servant-list' %}">Cancel</a></p>
+</body>
+</html>
