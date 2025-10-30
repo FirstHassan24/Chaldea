@@ -1,25 +1,49 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Servants</title>
+    <title>Servant List</title>
+    <!-- Link the CSS file -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'logbook/style.css' %}">
 </head>
 <body>
     <h1>Servant List</h1>
-<h2>Total servants: {{ servants|length }}</h2>
-<!--Link to create a brand new servant:-->
-<p><a href="{% url 'servant-create' %}">Summon New Servant</a> </p>
-    <ul>
-        <!--loop over the servants db and grab each of their fields-->
-        {% for servant in servants %}
-            <li>{{ servant.name }} — {{ servant.class_name }},{{servant.np_name|default:"(no np saved)"}} - (⭐{{ servant.rarity }})
-            <!-- Edit link goes to /<id>/edit/ -->
-            <a href="{% url 'servant-update' servant.pk %}">edit</a>
-              <!-- Go to the confirm page (GET) -->
-            <a href="{% url 'servant-delete' servant.pk %}">delete</a>
-</li>
-        {% empty %}
-            <li>No servants summoned yet.</li>
+    <h2>Total servants: {{ servants|length }}</h2>
+
+    <!-- Show system messages -->
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li>{{ message }}</li>
         {% endfor %}
+      </ul>
+    {% endif %}
+
+    <!-- Summon new servant manually -->
+    <p><a href="{% url 'servant-create' %}">Summon New Servant</a></p>
+
+    <!-- Import servant from API -->
+    <form method="post" action="{% url 'import-by-name' %}">
+      {% csrf_token %}
+      <input type="text" name="query_name" placeholder="Servant name" required>
+      <button type="submit">Import Servant</button>
+    </form>
+
+    <!-- Display list of servants -->
+    <ul>
+      {% for servant in servants %}
+        <li>
+          {% if servant.image_url %}
+            <img src="{{ servant.image_url }}" alt="{{ servant.name }}" width="80" height="80">
+          {% endif %}
+          <strong>{{ servant.name }}</strong> — {{ servant.class_name }},
+          {{ servant.np_name|default:"(no NP saved)" }} (⭐{{ servant.rarity }})
+          <a href="{% url 'servant-update' servant.pk %}">Edit</a> |
+          <a href="{% url 'servant-delete' servant.pk %}">Delete</a>
+        </li>
+      {% empty %}
+        <li>No servants summoned yet.</li>
+      {% endfor %}
     </ul>
 </body>
 </html>

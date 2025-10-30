@@ -11,6 +11,7 @@ urlpatterns = [
     # Update page (Update) — <pk> is the id in the database:
     path("<int:pk>/edit/",views.servant_update,name="servant-update"),
     #confirms and deletes the servant:
-    path("<int:pk>/delete/",views.servant_delete,name="servant-delete")
-
+    path("<int:pk>/delete/",views.servant_delete,name="servant-delete"),
+    #Import-by-name endpoint (POST only):
+    path("import-by-name/",views.import_servant_by_name,name="import-by-name"),
     ]

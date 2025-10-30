@@ -11,7 +11,8 @@ class Servant(models.Model):
     rarity = models.IntegerField(null=True, blank=True)
     #get the np name of the servant:
     np_name = models.CharField(max_length=100,null=True, blank=True)
-   
+    # get the image of the servant:
+    image_url = models.URLField(blank=True, null=True)
     #make django show the name of the servant when printing:
     def __str__(self):
         return self.name
