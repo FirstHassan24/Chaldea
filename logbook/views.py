@@ -172,4 +172,5 @@ def servant_delete(request,pk):
         return redirect("servant-list")
     #For GET, show the confirmation page
     return render(request,"logbook/servant_confirm_delete.html",{"servant":servant})
+
             
